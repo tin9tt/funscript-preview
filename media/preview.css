@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+body { display:flex; flex-direction:column; color:var(--vscode-editor-foreground); background:var(--vscode-editor-background); font:13px var(--vscode-font-family, sans-serif); }
+header { padding:10px 14px 8px; border-bottom:1px solid var(--vscode-panel-border, #7775); }
+.toolbar,.legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.toolbar { margin-bottom:8px; }
+button { border:1px solid var(--vscode-button-border, transparent); border-radius:3px; color:var(--vscode-button-secondaryForeground); background:var(--vscode-button-secondaryBackground); padding:4px 9px; font:inherit; cursor:pointer; }
+button:hover { background:var(--vscode-button-secondaryHoverBackground); }
+button:focus-visible, #viewport:focus-visible { outline:1px solid var(--vscode-focusBorder); outline-offset:-1px; }
+button[aria-pressed=true] { color:var(--vscode-button-foreground); background:var(--vscode-button-background); }
+.legend,footer,#scale,#stats { color:var(--vscode-descriptionForeground); font-size:11px; font-variant-numeric:tabular-nums; }
+#stats { margin-left:auto; }
+.gradient { width:112px; height:4px; border-radius:2px; background:linear-gradient(90deg,#38bdf8,#eabf48 65%,#f97316); }
+.zero-line { width:22px; height:2px; border-radius:1px; background:#38bdf8; }
+.red-line { width:22px; height:4px; border-radius:2px; background:#ef4444; margin-left:5px; }
+#stage { flex:1; min-height:0; position:relative; overflow:hidden; }
+#viewport { position:absolute; inset:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior:contain; }
+#viewport.wrap { overflow-x:hidden; overflow-y:auto; }
+#spacer { pointer-events:none; }
+#canvas { position:absolute; top:0; left:0; pointer-events:none; }
+#notice { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; padding:20px; text-align:center; color:var(--vscode-descriptionForeground); white-space:pre-wrap; }
+#notice[hidden] { display:none; }
+footer { padding:6px 14px; border-top:1px solid var(--vscode-panel-border,#7775); }

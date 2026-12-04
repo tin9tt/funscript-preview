@@ -1,0 +1,91 @@
+{
+  "name": "funscript-preview",
+  "displayName": "Funscript Preview",
+  "description": "Inspect funscript action points in a zoomable, wrapping, speed-colored graph.",
+  "version": "0.1.3",
+  "publisher": "local-preview",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCustomEditor:funscriptPreview.graph",
+    "onCommand:funscriptPreview.toggleWrap"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "funscriptPreview.graph",
+        "displayName": "Funscript Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.funscript"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "languages": [
+      {
+        "id": "json",
+        "extensions": [
+          ".funscript"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "funscriptPreview.toggleWrap",
+        "title": "Funscript Preview: Toggle Wrap"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "funscriptPreview.toggleWrap",
+        "key": "alt+z",
+        "mac": "alt+z",
+        "when": "activeCustomEditorId == 'funscriptPreview.graph'"
+      }
+    ],
+    "configuration": {
+      "title": "Funscript Preview",
+      "properties": {
+        "funscriptPreview.speedLimit": {
+          "type": "number",
+          "default": 400,
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Speed threshold in position units per second. Faster segments are red and thicker."
+        },
+        "funscriptPreview.initialSecondsPerScreen": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0.25,
+          "maximum": 7200,
+          "description": "Initial time span across the graph. Zoom changes only the time axis."
+        },
+        "funscriptPreview.minimumSpeed": {
+          "type": "number",
+          "default": 10,
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "Minimum nonzero speed in position units per second. Moving segments below this threshold are red and thicker. Stationary segments are always light blue and normal width. Set to 0 to disable low-speed warnings."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check extension.js && node --check webview-html.js && node --check media/model.js && node --check media/layout.js && node --check media/renderer.js && node --check media/preview.js && node --check view-preferences.js",
+    "package": "npx @vscode/vsce package --no-dependencies --allow-missing-repository"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tin9tt/funscript-preview.git"
+  }
+}
